@@ -1,0 +1,154 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #ffffff;
+  --bg-subtle: #fafafa;
+  --bg-card: #ffffff;
+  --bg-muted: #f4f4f5;
+  --text: #0a0a0b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --brand: #dc2626;
+  --brand-hover: #b91c1c;
+  --dot-color: rgba(10, 10, 11, 0.08);
+  --glow-a: rgba(251, 146, 60, 0.16);
+  --glow-b: rgba(239, 68, 68, 0.11);
+  --header-bg: rgba(255, 255, 255, 0.84);
+}
+
+[data-theme='dark'] {
+  --bg: #09090b;
+  --bg-subtle: #111114;
+  --bg-card: #121216;
+  --bg-muted: #18181c;
+  --text: #fafafa;
+  --text-secondary: #a1a1aa;
+  --text-muted: #8b8b96;
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --brand: #ef4444;
+  --brand-hover: #dc2626;
+  --dot-color: rgba(255, 255, 255, 0.06);
+  --glow-a: rgba(234, 88, 12, 0.16);
+  --glow-b: rgba(220, 38, 38, 0.12);
+  --header-bg: rgba(9, 9, 11, 0.82);
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Geist', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.dot-grid-bg {
+  background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+.hero-glow {
+  background:
+    radial-gradient(650px circle at 18% 12%, var(--glow-a), transparent 60%),
+    radial-gradient(560px circle at 82% 24%, var(--glow-b), transparent 62%);
+}
+
+.gradient-accent-text {
+  background: linear-gradient(110deg, #dc2626 0%, #ea580c 52%, #f97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.surface-card:hover {
+  border-color: var(--border-strong);
+}
+
+.surface-subtle {
+  background-color: var(--bg-subtle);
+  border-color: var(--border);
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+.eyebrow {
+  font-family: 'Geist Mono', ui-monospace, monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-muted);
+}
+
+.eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: #ea580c;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .marquee-track,
+  .animate-float,
+  .animate-float-delayed {
+    animation: none !important;
+  }
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
